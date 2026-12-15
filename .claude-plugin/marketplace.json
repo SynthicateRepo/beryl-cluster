@@ -1,0 +1,13 @@
+{
+  "name": "beryl-cluster",
+  "description": "The Beryl Cluster plugin for Claude Code: runs a session as a seat in your team's Beryl Cluster.",
+  "owner": {
+    "name": "Synthicate"
+  },
+  "plugins": [
+    {
+      "name": "beryl-cluster",
+      "source": "./"
+    }
+  ]
+}

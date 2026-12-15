@@ -1,0 +1,10 @@
+# The hook scripts keep LF endings on every checkout, Windows included (core.autocrlf): sh needs
+# them, and Beryl's tests read both scripts line by line. Windows PowerShell 5.1 runs LF.
+*.sh text eol=lf
+*.ps1 text eol=lf
+# Skill and command files keep LF too, so their YAML frontmatter parses the same on every checkout.
+*.md text eol=lf
+# The JSON files and this one too, so the published copy has the same bytes wherever it's made.
+*.json text eol=lf
+.gitattributes text eol=lf
+LICENSE text eol=lf

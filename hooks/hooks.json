@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "Stop": [
+      { "hooks": [ { "type": "command", "timeout": 10,
+        "command": "powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"${CLAUDE_PLUGIN_ROOT}/hooks/cluster-hook.ps1\" stop; sh \"${CLAUDE_PLUGIN_ROOT}/hooks/cluster-hook.sh\" stop; exit 0" } ] }
+    ],
+    "PostToolUse": [
+      { "matcher": "Edit|Write|NotebookEdit|Bash|PowerShell",
+        "hooks": [ { "type": "command", "async": true, "timeout": 10,
+          "command": "powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"${CLAUDE_PLUGIN_ROOT}/hooks/cluster-hook.ps1\" renew; sh \"${CLAUDE_PLUGIN_ROOT}/hooks/cluster-hook.sh\" renew; exit 0" } ] },
+      { "matcher": "mcp__plugin_beryl-cluster_beryl__cluster_complete",
+        "hooks": [ { "type": "command", "timeout": 10,
+          "command": "powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"${CLAUDE_PLUGIN_ROOT}/hooks/cluster-hook.ps1\" usage; sh \"${CLAUDE_PLUGIN_ROOT}/hooks/cluster-hook.sh\" usage; exit 0" } ] }
+    ]
+  }
+}

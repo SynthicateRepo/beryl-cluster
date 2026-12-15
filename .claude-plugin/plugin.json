@@ -1,0 +1,7 @@
+{
+  "name": "beryl-cluster",
+  "version": "0.1.0",
+  "author": { "name": "Synthicate" },
+  "license": "MIT",
+  "description": "Runs this Claude Code session as a seat in a Beryl Cluster: claim a task from your team's ledger, work it in your own checkout, report progress, push the task branch to your checkout's origin, or to the Cluster's shared remote with your own push access, and hand back a branch and commit."
+}

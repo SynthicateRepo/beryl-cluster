@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "beryl": {
+      "type": "http",
+      "url": "${BERYL_URL}/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${BERYL_SEAT_TOKEN}"
+      },
+      "timeout": 30000
+    }
+  }
+}
